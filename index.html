@@ -6,7 +6,6 @@
   <title>陈飞凡 | Feifan Chen</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⟁</text></svg>">
   <style>
-    /* ===== RESET ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -16,8 +15,6 @@
       overflow-x: hidden;
       line-height: 1.7;
     }
-
-    /* ===== CANVAS BG (Cosmic Particles) ===== */
     #particle-canvas {
       position: fixed;
       top: 0; left: 0;
@@ -25,26 +22,19 @@
       z-index: 0;
       pointer-events: none;
     }
-
-    /* ===== SCROLL BAR ===== */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #050508; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(#f0f, #0ff); border-radius: 3px; }
-
-    /* ===== CURSOR GLOW ===== */
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7, #ec4899); border-radius: 3px; }
     #cursor-glow {
       position: fixed;
-      width: 300px;
-      height: 300px;
+      width: 300px; height: 300px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(100,0,255,0.06), transparent 70%);
+      background: radial-gradient(circle, rgba(168,85,247,0.06), transparent 70%);
       pointer-events: none;
       z-index: 0;
       transform: translate(-50%, -50%);
       transition: left 0.1s ease, top 0.1s ease;
     }
-
-    /* ===== SECTIONS ===== */
     section {
       position: relative;
       z-index: 1;
@@ -55,11 +45,7 @@
       align-items: center;
       padding: 100px 20px;
     }
-
-    .container {
-      max-width: 1100px;
-      width: 100%;
-    }
+    .container { max-width: 1100px; width: 100%; }
 
     /* ===== HERO ===== */
     #hero {
@@ -68,56 +54,42 @@
       text-align: center;
       position: relative;
     }
-
     .hero-glow {
       position: absolute;
-      width: 600px;
-      height: 600px;
+      width: 700px; height: 700px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(120,0,255,0.15), transparent 70%);
-      top: 50%;
-      left: 50%;
+      background: radial-gradient(circle, rgba(168,85,247,0.12), transparent 70%);
+      top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       z-index: -1;
       animation: pulseGlow 4s ease-in-out infinite;
     }
-
     @keyframes pulseGlow {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
     }
-
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 20px;
-      border: 1px solid rgba(150, 0, 255, 0.3);
+      border: 1px solid rgba(168,85,247,0.3);
       border-radius: 50px;
-      font-size: 0.8rem;
-      color: #a855f7;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      font-size: 0.8rem; color: #a855f7;
+      letter-spacing: 3px; text-transform: uppercase;
       margin-bottom: 30px;
       backdrop-filter: blur(8px);
-      background: rgba(150, 0, 255, 0.05);
+      background: rgba(168,85,247,0.05);
       animation: fadeInDown 1s ease;
     }
-
     .hero-name {
       font-size: clamp(3.5rem, 12vw, 8rem);
       font-weight: 900;
       background: linear-gradient(135deg, #a855f7 0%, #ec4899 30%, #f59e0b 60%, #10b981 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
       animation: fadeInUp 1s ease 0.2s both;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      text-shadow: none;
-      filter: drop-shadow(0 0 60px rgba(168, 85, 247, 0.15));
+      line-height: 1.05; letter-spacing: -2px;
+      filter: drop-shadow(0 0 60px rgba(168,85,247,0.15));
     }
-
     .hero-sub {
       font-size: clamp(1rem, 2.5vw, 1.6rem);
       color: rgba(255,255,255,0.5);
@@ -125,101 +97,65 @@
       animation: fadeInUp 1s ease 0.4s both;
       letter-spacing: 1px;
     }
-
     .hero-typing {
-      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
       margin-top: 24px;
       min-height: 2.5rem;
       font-weight: 300;
       animation: fadeInUp 1s ease 0.6s both;
     }
-
     .hero-typing .cursor {
       display: inline-block;
-      width: 3px;
-      height: 1.2em;
+      width: 3px; height: 1.2em;
       background: #a855f7;
       margin-left: 4px;
       animation: blink 0.8s step-end infinite;
     }
-
     @keyframes blink { 50% { opacity: 0; } }
-
     .hero-typing .highlight-word {
       background: linear-gradient(135deg, #a855f7, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 700;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; font-weight: 700;
     }
-
     .hero-cta {
       margin-top: 50px;
       animation: fadeInUp 1s ease 0.8s both;
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
     }
-
     .hero-cta a {
-      display: inline-block;
-      padding: 14px 40px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
+      display: inline-block; padding: 14px 40px;
+      border-radius: 50px; text-decoration: none;
+      font-weight: 600; font-size: 0.95rem;
+      letter-spacing: 1px; transition: all 0.3s ease;
     }
-
     .hero-cta .btn-primary {
       background: linear-gradient(135deg, #a855f7, #ec4899);
-      color: #fff;
-      box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+      color: #fff; box-shadow: 0 0 30px rgba(168,85,247,0.2);
     }
-
     .hero-cta .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+      box-shadow: 0 0 50px rgba(168,85,247,0.4);
     }
-
     .hero-cta .btn-outline {
       border: 1px solid rgba(255,255,255,0.2);
       color: rgba(255,255,255,0.7);
     }
-
-    .hero-cta .btn-outline:hover {
-      border-color: #a855f7;
-      color: #a855f7;
-    }
-
+    .hero-cta .btn-outline:hover { border-color: #a855f7; color: #a855f7; }
     .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
+      position: absolute; bottom: 40px; left: 50%;
       transform: translateX(-50%);
       animation: fadeInUp 1s ease 1s both, bounce 2s ease infinite 1.5s;
     }
     .scroll-indicator span {
-      display: block;
-      width: 24px;
-      height: 40px;
+      display: block; width: 24px; height: 40px;
       border: 2px solid rgba(168,85,247,0.4);
-      border-radius: 12px;
-      position: relative;
+      border-radius: 12px; position: relative;
     }
     .scroll-indicator span::after {
-      content: '';
-      position: absolute;
-      top: 6px;
-      left: 50%;
+      content: ''; position: absolute; top: 6px; left: 50%;
       transform: translateX(-50%);
-      width: 4px;
-      height: 10px;
-      background: #a855f7;
-      border-radius: 2px;
-      animation: scrollDot 2s ease infinite;
+      width: 4px; height: 10px; background: #a855f7;
+      border-radius: 2px; animation: scrollDot 2s ease infinite;
     }
     @keyframes scrollDot {
       0% { transform: translateX(-50%) translateY(0); opacity: 1; }
@@ -232,459 +168,206 @@
 
     /* ===== SECTION TITLES ===== */
     .section-title {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 60px;
-      position: relative;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; text-align: center;
+      margin-bottom: 50px; position: relative;
     }
-    .section-title .gradient {
+    .section-title .g {
       background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     .section-sub {
-      text-align: center;
-      color: rgba(255,255,255,0.35);
-      font-size: 1rem;
-      margin-top: -40px;
-      margin-bottom: 60px;
-      letter-spacing: 2px;
+      text-align: center; color: rgba(255,255,255,0.25);
+      font-size: 0.85rem; margin-top: -35px;
+      margin-bottom: 50px; letter-spacing: 3px;
     }
 
     /* ===== ABOUT ===== */
-    #about {
-      background: radial-gradient(ellipse at 30% 50%, rgba(168,85,247,0.03), transparent 60%);
+    #about { background: radial-gradient(ellipse at 30% 50%, rgba(168,85,247,0.03), transparent 60%); }
+    .about-content { max-width: 800px; margin: 0 auto; text-align: center; }
+    .about-text h2 { font-size: 2rem; margin-bottom: 12px; }
+    .about-text .hl { background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .about-text p { color: rgba(255,255,255,0.6); margin-bottom: 14px; font-size: 1.05rem; }
+    .about-stats {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      justify-content: center; margin-top: 30px;
     }
-
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 50px;
-      align-items: start;
+    .stat-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px; padding: 20px 28px;
+      min-width: 140px; flex: 1;
     }
-
-    @media (max-width: 768px) {
-      .about-content { grid-template-columns: 1fr; text-align: center; }
-    }
-
-    .about-avatar-frame {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      margin: 0 auto;
-    }
-
-    .about-avatar-frame .ring {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: conic-gradient(#a855f7, #ec4899, #f59e0b, #10b981, #a855f7);
-      animation: spin 6s linear infinite;
-      z-index: -1;
-    }
-
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    .about-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #0a0a14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 5rem;
-      border: 3px solid rgba(255,255,255,0.05);
-    }
-
-    .about-text h2 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-
-    .about-text .highlight-name {
+    .stat-number {
+      font-size: 2rem; font-weight: 800;
       background: linear-gradient(135deg, #a855f7, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
 
-    .about-text p {
-      color: rgba(255,255,255,0.6);
-      margin-bottom: 14px;
-      font-size: 1.05rem;
-    }
-
-    .about-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    @media (max-width: 768px) {
-      .about-tags { justify-content: center; }
-    }
-
-    .about-tag {
-      padding: 4px 14px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid rgba(168,85,247,0.2);
-      background: rgba(168,85,247,0.05);
-      color: #c084fc;
-    }
-
-    /* ===== INDUSTRIES GRID ===== */
-    #industries {
-      background: radial-gradient(ellipse at 70% 50%, rgba(236,72,153,0.03), transparent 60%);
-    }
-
-    .industries-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .industry-card {
+    /* ===== INDUSTRIES ===== */
+    #industries { background: radial-gradient(ellipse at 70% 50%, rgba(236,72,153,0.02), transparent 60%); }
+    .industries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .ind-card {
       background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
       border: 1px solid rgba(255,255,255,0.04);
-      border-radius: 16px;
-      padding: 32px 24px;
+      border-radius: 16px; padding: 28px 24px;
       transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-      position: relative;
-      overflow: hidden;
-      cursor: default;
+      position: relative; overflow: hidden; cursor: default;
     }
-
-    .industry-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, 
-        rgba(168,85,247,0.05), 
-        rgba(236,72,153,0.03), 
-        transparent 60%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-
-    .industry-card:hover::before { opacity: 1; }
-
-    .industry-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
+    .ind-card::after {
+      content: ''; position: absolute; top: 0; left: 0;
       width: 100%; height: 2px;
-      background: linear-gradient(90deg, 
-        transparent, 
-        #a855f7, 
-        #ec4899, 
-        #f59e0b, 
-        transparent);
-      transform: scaleX(0);
-      transform-origin: left;
+      background: linear-gradient(90deg, transparent, #a855f7, #ec4899, transparent);
+      transform: scaleX(0); transform-origin: left;
       transition: transform 0.5s ease;
     }
-
-    .industry-card:hover::after { transform: scaleX(1); }
-
-    .industry-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(168,85,247,0.15);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    }
-
-    .card-icon {
-      font-size: 2.5rem;
-      margin-bottom: 16px;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .industry-card:hover .card-icon {
-      transform: scale(1.15);
-    }
-
-    .industry-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .industry-card .card-sub {
-      font-size: 0.75rem;
-      color: rgba(168,85,247,0.6);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .industry-card p {
-      color: rgba(255,255,255,0.45);
-      font-size: 0.88rem;
-    }
-
-    /* ===== PHILOSOPHY ===== */
-    #philosophy {
-      min-height: 60vh;
-      background: radial-gradient(ellipse at center, rgba(245,158,11,0.03), transparent 60%);
-      text-align: center;
-    }
-
-    .philosophy-text {
-      font-size: clamp(1.4rem, 3.5vw, 2.5rem);
-      font-weight: 300;
-      line-height: 1.6;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .philosophy-text .em {
-      background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 600;
-    }
-
-    .philosophy-author {
-      margin-top: 24px;
-      font-size: 1rem;
-      color: rgba(255,255,255,0.3);
-      letter-spacing: 2px;
-    }
+    .ind-card:hover::after { transform: scaleX(1); }
+    .ind-card:hover { transform: translateY(-4px); border-color: rgba(168,85,247,0.12); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .ind-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .ind-card h3 { font-size: 1.15rem; margin-bottom: 4px; font-weight: 600; }
+    .ind-card .ind-role { font-size: 0.78rem; color: rgba(168,85,247,0.5); letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+    .ind-card .ind-highlight { font-size: 0.85rem; color: #f59e0b; margin-bottom: 10px; font-weight: 500; }
+    .ind-card .ind-desc { color: rgba(255,255,255,0.45); font-size: 0.88rem; line-height: 1.6; }
+    .ind-card .ind-data { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .ind-data-item { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .ind-data-item strong { color: rgba(255,255,255,0.6); font-weight: 600; }
 
     /* ===== TIMELINE ===== */
-    #journey {
-      background: radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.03), transparent 60%);
-    }
-
-    .timeline {
-      position: relative;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
+    #journey { background: radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.02), transparent 60%); }
+    .timeline { max-width: 800px; margin: 0 auto; position: relative; }
     .timeline::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 0; bottom: 0;
-      width: 2px;
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      top: 0; bottom: 0; width: 2px;
       background: linear-gradient(180deg, #a855f7, #ec4899, #f59e0b, #10b981);
-      opacity: 0.3;
+      opacity: 0.2;
     }
-
-    .timeline-item {
-      display: flex;
-      align-items: flex-start;
-      margin-bottom: 40px;
-      position: relative;
-    }
-
-    .timeline-item:nth-child(odd) {
-      flex-direction: row-reverse;
-      text-align: right;
-    }
-
+    .tl-item { display: flex; align-items: flex-start; margin-bottom: 50px; position: relative; }
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
     @media (max-width: 640px) {
       .timeline::before { left: 20px; }
-      .timeline-item,
-      .timeline-item:nth-child(odd) {
-        flex-direction: row;
-        text-align: left;
-        padding-left: 50px;
-      }
+      .tl-item, .tl-item:nth-child(odd) { flex-direction: row; text-align: left; padding-left: 50px; }
     }
-
-    .timeline-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #a855f7;
-      flex-shrink: 0;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
+    .tl-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      flex-shrink: 0; position: absolute; left: 50%;
+      transform: translateX(-50%); z-index: 2;
       border: 3px solid #050508;
     }
+    .tl-dot-1 { background: #a855f7; box-shadow: 0 0 16px rgba(168,85,247,0.5); }
+    .tl-dot-2 { background: #ec4899; box-shadow: 0 0 16px rgba(236,72,153,0.5); }
+    .tl-dot-3 { background: #f59e0b; box-shadow: 0 0 16px rgba(245,158,11,0.5); }
+    .tl-dot-4 { background: #10b981; box-shadow: 0 0 16px rgba(16,185,129,0.5); }
+    @media (max-width: 640px) { .tl-dot { left: 20px; } }
+    .tl-content { width: calc(50% - 40px); padding: 20px; }
+    @media (max-width: 640px) { .tl-content { width: 100%; padding: 10px 0; } }
+    .tl-year { font-size: 0.85rem; color: #a855f7; font-weight: 700; letter-spacing: 2px; }
+    .tl-content h4 { font-size: 1.1rem; margin: 4px 0 6px; }
+    .tl-content p { color: rgba(255,255,255,0.45); font-size: 0.85rem; line-height: 1.6; }
 
-    .timeline-dot-1 { background: #a855f7; box-shadow: 0 0 12px rgba(168,85,247,0.5); }
-    .timeline-dot-2 { background: #ec4899; box-shadow: 0 0 12px rgba(236,72,153,0.5); }
-    .timeline-dot-3 { background: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.5); }
-    .timeline-dot-4 { background: #10b981; box-shadow: 0 0 12px rgba(16,185,129,0.5); }
-
-    @media (max-width: 640px) {
-      .timeline-dot { left: 20px; }
+    /* ===== QUOTE ===== */
+    #philosophy {
+      min-height: 50vh;
+      background: radial-gradient(ellipse at center, rgba(245,158,11,0.02), transparent 60%);
+      text-align: center;
     }
-
-    .timeline-content {
-      width: calc(50% - 40px);
-      padding: 20px;
-    }
-
-    @media (max-width: 640px) {
-      .timeline-content { width: 100%; padding: 12px 0; }
-    }
-
-    .timeline-content .year {
-      font-size: 0.8rem;
-      color: #a855f7;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .timeline-content h4 {
-      font-size: 1.1rem;
-      margin: 4px 0 6px;
-    }
-
-    .timeline-content p {
-      color: rgba(255,255,255,0.45);
-      font-size: 0.85rem;
-    }
+    .quote-text { font-size: clamp(1.3rem, 3.5vw, 2.2rem); font-weight: 300; line-height: 1.6; max-width: 800px; margin: 0 auto; }
+    .quote-text .e { background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; }
+    .quote-auth { margin-top: 20px; font-size: 1rem; color: rgba(255,255,255,0.25); letter-spacing: 2px; }
 
     /* ===== CONTACT ===== */
-    #contact {
-      min-height: 60vh;
-      background: radial-gradient(ellipse at center, rgba(168,85,247,0.03), transparent 60%);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 40px;
-    }
-
+    #contact { min-height: 50vh; background: radial-gradient(ellipse at center, rgba(168,85,247,0.02), transparent 60%); }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 30px; }
     .contact-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 26px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      text-decoration: none;
-      color: #e0e0e0;
-      transition: all 0.3s ease;
-      font-size: 0.95rem;
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 26px; background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
+      text-decoration: none; color: #e0e0e0;
+      transition: all 0.3s ease; font-size: 0.95rem;
     }
+    .contact-card:hover { border-color: #a855f7; background: rgba(168,85,247,0.05); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,85,247,0.08); }
+    .contact-card .ci { font-size: 1.3rem; }
 
-    .contact-card:hover {
-      border-color: #a855f7;
-      background: rgba(168,85,247,0.05);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(168,85,247,0.08);
+    /* ===== DISCLAIMER ===== */
+    .disclaimer-bar {
+      position: relative; z-index: 1;
+      background: rgba(245,158,11,0.05);
+      border-top: 1px solid rgba(245,158,11,0.1);
+      border-bottom: 1px solid rgba(245,158,11,0.1);
+      padding: 14px 20px; text-align: center;
     }
-
-    .contact-card .icon { font-size: 1.4rem; }
+    .disclaimer-bar p {
+      color: rgba(245,158,11,0.4);
+      font-size: 0.78rem; letter-spacing: 1px;
+    }
+    .disclaimer-bar strong { color: rgba(245,158,11,0.6); }
 
     /* ===== FOOTER ===== */
     footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 40px 20px;
+      position: relative; z-index: 1;
+      text-align: center; padding: 30px 20px;
       border-top: 1px solid rgba(255,255,255,0.03);
-      color: rgba(255,255,255,0.15);
-      font-size: 0.8rem;
-      letter-spacing: 1px;
+      color: rgba(255,255,255,0.1);
+      font-size: 0.75rem; letter-spacing: 1px;
     }
 
     /* ===== ANIMATIONS ===== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ===== REVEAL ON SCROLL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
-    .reveal-delay-5 { transition-delay: 0.5s; }
-    .reveal-delay-6 { transition-delay: 0.6s; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.05s; } .d2 { transition-delay: 0.1s; } .d3 { transition-delay: 0.15s; }
+    .d4 { transition-delay: 0.2s; } .d5 { transition-delay: 0.25s; } .d6 { transition-delay: 0.3s; }
+    .d7 { transition-delay: 0.35s; } .d8 { transition-delay: 0.4s; }
   </style>
 </head>
 <body>
-
   <div id="cursor-glow"></div>
   <canvas id="particle-canvas"></canvas>
 
   <!-- ===== HERO ===== -->
   <section id="hero">
     <div class="hero-glow"></div>
-    <div class="hero-badge">⟁ 多元 · 极致 · 巅峰</div>
+    <div class="hero-badge">⟁ 跨界 · 登顶 · 永不停歇</div>
     <h1 class="hero-name">陈飞凡</h1>
-    <p class="hero-sub">Feifan Chen · 26岁 · 八行业登顶者</p>
+    <p class="hero-sub">Feifan Chen · 26岁 · 八行业顶尖玩家</p>
     <div class="hero-typing" id="typing-text"></div>
     <div class="hero-cta">
-      <a href="#about" class="btn-primary">探索 →</a>
-      <a href="#industries" class="btn-outline">行业版图</a>
+      <a href="#about" class="btn-primary">了解飞凡 →</a>
+      <a href="#industries" class="btn-outline">行业履历</a>
     </div>
     <div class="scroll-indicator"><span></span></div>
   </section>
 
+  <!-- ===== DISCLAIMER (Top) ===== -->
+  <div class="disclaimer-bar" id="disclaimer">
+    <p>⚠️ <strong>纯属娱乐声明：</strong>本网站所有数据、经历、公司名称均为虚构，仅供娱乐和展示用途。如有雷同，纯属巧合。</p>
+  </div>
+
   <!-- ===== ABOUT ===== -->
   <section id="about">
     <div class="container">
-      <h2 class="section-title reveal"><span class="gradient">直面飞凡</span></h2>
-      <p class="section-sub reveal">THE MAN BEHIND THE LEGEND</p>
-      <div class="about-content">
-        <div class="reveal">
-          <div class="about-avatar-frame">
-            <div class="ring"></div>
-            <div class="about-avatar" style="font-size:3.8rem; font-weight:800;">
-              <span style="background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">飞</span>
-              <span style="background:linear-gradient(135deg,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">凡</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-text reveal">
-          <h2>我是 <span class="highlight-name">陈飞凡</span></h2>
+      <h2 class="section-title reveal"><span class="g">关于飞凡</span></h2>
+      <p class="section-sub reveal">FEIFAN CHEN · THE CROSS-INDUSTRY PHENOM</p>
+      <div class="about-content reveal">
+        <div class="about-text">
+          <h2>我是 <span class="hl">陈飞凡</span></h2>
           <p>
-            26 岁。八条赛道，八个巅峰。我不信"隔行如隔山"，我只信方法论可以迁移，认知可以降维打击。
+            26 岁，走过 <strong>8 个行业</strong>，每一个都做到了金字塔尖。不是因为我比别人聪明——是因为我从不接受"及格"。
           </p>
           <p>
-            从金融市场的数字博弈，到生物科学的微观世界；从房地产的钢筋水泥，到宇宙探索的星辰大海——每一个领域我不仅进去了，而且站到了最上面。
+            我的方法论很简单：<strong>10,000 小时深度 + 跨领域降维打击</strong>。金融教会我数据决策，工程教会我系统思维，生物科学教会我从微观看世界——每一个行业留下的认知武器，都在下一个行业里打出暴击。
           </p>
           <p>
-            不是天才，是偏执。每个行业投入 10,000 小时的深度，再用跨领域的视角打出降维一击。这才是我的核心武器。
+            不相信"隔行如隔山"。我只相信，<strong>真正厉害的方法论，放到哪里都厉害</strong>。
           </p>
-          <div class="about-tags">
-            <span class="about-tag">🧠 跨界思维</span>
-            <span class="about-tag">⚡ 极致主义</span>
-            <span class="about-tag">🎯 目标驱动</span>
-            <span class="about-tag">🌐 全球视野</span>
-            <span class="about-tag">📈 数据决策</span>
+          <div class="about-stats">
+            <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">跨行业数</div></div>
+            <div class="stat-item"><div class="stat-number">12</div><div class="stat-label">年工作经验</div></div>
+            <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">主导项目</div></div>
+            <div class="stat-item"><div class="stat-number">¥50B+</div><div class="stat-label">经手项目总规模</div></div>
           </div>
         </div>
       </div>
@@ -694,66 +377,172 @@
   <!-- ===== INDUSTRIES ===== -->
   <section id="industries">
     <div class="container">
-      <h2 class="section-title reveal"><span class="gradient">八大行业 · 顶尖版图</span></h2>
-      <p class="section-sub reveal">EIGHT INDUSTRIES. ONE STANDARD: PEAK.</p>
+      <h2 class="section-title reveal"><span class="g">八大行业 · 登顶履历</span></h2>
+      <p class="section-sub reveal">DATA · EXPERIENCE · RESULTS — EVERY INDUSTRY, EVERY PEAK.</p>
       <div class="industries-grid">
 
-        <div class="industry-card reveal reveal-delay-1">
-          <span class="card-icon">💰</span>
-          <h3>金融</h3>
-          <div class="card-sub">Finance · Tier 1</div>
-          <p>二级市场、量化策略、风险建模。数字不会说谎，我用回报率说话。</p>
+        <div class="ind-card reveal d1">
+          <span class="ind-icon">💰</span>
+          <h3>金融 · 量化投资</h3>
+          <div class="ind-role">Quantitative Analyst · 2017–2019</div>
+          <div class="ind-highlight">✦ 管理资产规模 ¥12.8 亿 · 年化超额收益 23.7%</div>
+          <p class="ind-desc">
+            加入 <strong>锐石资本</strong>（上海），独立开发"猎户座"多因子量化模型，覆盖 A 股 3000+ 标的。2018 年熊市期间实现绝对收益 +18.2%，同期沪深 300 下跌 25.3%。主导设计高频统计套利策略，日均交易量 ¥3.2 亿，夏普比率 2.81。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">📊 <strong>回测年化</strong> 31.4%</span>
+            <span class="ind-data-item">📉 <strong>最大回撤</strong> 6.8%</span>
+            <span class="ind-data-item">🏆 <strong>团队排名</strong> Top 3</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-2">
-          <span class="card-icon">🏥</span>
-          <h3>医疗</h3>
-          <div class="card-sub">Healthcare · Innovation</div>
-          <p>医疗信息化、设备供应链、临床路径优化。不只是懂医，更懂怎么让医疗更高效。</p>
+        <div class="ind-card reveal d2">
+          <span class="ind-icon">🏥</span>
+          <h3>医疗 · 信息化</h3>
+          <div class="ind-role">Healthcare IT Lead · 2018–2020</div>
+          <div class="ind-highlight">✦ 交付 47 家三甲医院系统 · 优化供应链成本 32%</div>
+          <p class="ind-desc">
+            任职 <strong>华医云创</strong>（深圳），主导区域医疗信息平台建设。设计智能化供应链管理系统，覆盖药品、耗材、设备的全链路追溯，为 47 家三甲医院降低平均库存周转天数从 38 天降至 12 天。参与起草《医院智慧供应链管理标准》。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🏥 <strong>覆盖医院</strong> 47 家</span>
+            <span class="ind-data-item">💊 <strong>SKU 管理</strong> 120,000+</span>
+            <span class="ind-data-item">📉 <strong>成本优化</strong> ¥6.7 亿/年</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-3">
-          <span class="card-icon">🏢</span>
-          <h3>房地产</h3>
-          <div class="card-sub">Real Estate · Full Cycle</div>
-          <p>项目定位、成本管控、营销策略。从拿地到交付，全链条跑通过的人。</p>
+        <div class="ind-card reveal d3">
+          <span class="ind-icon">🏢</span>
+          <h3>房地产 · 项目开发</h3>
+          <div class="ind-role">Project Director · 2019–2021</div>
+          <div class="ind-highlight">✦ 操盘总货值 ¥86 亿 · 去化周期 14 个月</div>
+          <p class="ind-desc">
+            加入 <strong>鼎盛地产集团</strong>（杭州），负责华东区域综合体项目全流程管理。从拿地测算、方案报批到营销交付，独立操盘 3 个项目（总建筑面积 62 万㎡）。其中杭州滨江"鼎盛·云镜"项目开盘 6 个月去化率达 91%，刷新区域纪录。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🏗️ <strong>总建面</strong> 62 万㎡</span>
+            <span class="ind-data-item">💰 <strong>货值</strong> ¥86 亿</span>
+            <span class="ind-data-item">📈 <strong>去化率</strong> 91%</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-4">
-          <span class="card-icon">🧬</span>
-          <h3>生物科学</h3>
-          <div class="card-sub">BioScience · Frontier</div>
-          <p>基因编辑、生物信息学、实验室自动化。前沿不是用来仰望的，是用来征服的。</p>
+        <div class="ind-card reveal d4">
+          <span class="ind-icon">🧬</span>
+          <h3>生物科学 · 基因工程</h3>
+          <div class="ind-role">Bioinformatics Lead · 2020–2022</div>
+          <div class="ind-highlight">✦ 参与 CRISPR 编辑效率优化项目 · 效率提升 340%</div>
+          <p class="ind-desc">
+            加入 <strong>源基生物</strong>（苏州），领导生物信息学团队。开发基于深度学习的 CRISPR 脱靶预测模型（DeepOffTarget v2），将预测准确率从 78% 提升至 94%。参与构建自动化高通量基因筛选平台，单日处理样本量提升 4.8 倍。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🧪 <strong>模型准确率</strong> 94%</span>
+            <span class="ind-data-item">⚡ <strong>通量提升</strong> 4.8×</span>
+            <span class="ind-data-item">📄 <strong>发表论文</strong> 3 篇</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-5">
-          <span class="card-icon">⚡</span>
-          <h3>电气工程</h3>
-          <div class="card-sub">Electrical · Systems</div>
-          <p>电力系统、自动化控制、新能源并网。电流过的每条路，我都熟。</p>
+        <div class="ind-card reveal d5">
+          <span class="ind-icon">⚡</span>
+          <h3>电气工程 · 新能源</h3>
+          <div class="ind-role">Senior Electrical Engineer · 2021–2023</div>
+          <div class="ind-highlight">✦ 设计 3 座 110kV 智能变电站 · 并网效率 99.7%</div>
+          <p class="ind-desc">
+            任职 <strong>中源电力设计院</strong>（南京），主导新能源并网系统设计。负责 3 座 110kV 智能变电站的电气系统设计，首次采用"柔性直流 + 储能协调控制"方案，将新能源并网效率从行业平均的 93% 提升至 99.7%。申请 2 项发明专利。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🏭 <strong>变电站</strong> 3 座</span>
+            <span class="ind-data-item">⚡ <strong>装机容量</strong> 450MW</span>
+            <span class="ind-data-item">📜 <strong>发明专利</strong> 2 项</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-6">
-          <span class="card-icon">🌐</span>
-          <h3>互联网</h3>
-          <div class="card-sub">Internet · Full Stack</div>
-          <p>产品、技术、运营、增长。互联网的每一个环节，都亲手做过、做好过。</p>
+        <div class="ind-card reveal d6">
+          <span class="ind-icon">🌐</span>
+          <h3>互联网 · 产品增长</h3>
+          <div class="ind-role">Product Growth Lead · 2018–2024（并行）</div>
+          <div class="ind-highlight">✦ 从 0 到 1 打造产品 · DAU 突破 280 万</div>
+          <p class="ind-desc">
+            联合创立 <strong>星流科技</strong>，负责产品与增长。从 0 到 1 打造「FlowMind」协作平台，上线 8 个月实现 280 万日活，企业客户 12,000+ 家。主导用户增长策略，CAC 降低 58%，LTV/CAC 达到 8.3。2023 年完成 B 轮融资 ¥2.6 亿。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">📱 <strong>DAU</strong> 280 万</span>
+            <span class="ind-data-item">🏢 <strong>企业客户</strong> 12,000+</span>
+            <span class="ind-data-item">💰 <strong>B 轮</strong> ¥2.6 亿</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-1">
-          <span class="card-icon">🚀</span>
-          <h3>宇宙探索</h3>
-          <div class="card-sub">Space · Beyond</div>
-          <p>航天工程、卫星通信、深空探测。人类的未来在群星之间，我先一步去了。</p>
+        <div class="ind-card reveal d7">
+          <span class="ind-icon">🚀</span>
+          <h3>宇宙探索 · 航天工程</h3>
+          <div class="ind-role">Space Systems Engineer · 2023–至今</div>
+          <div class="ind-highlight">✦ 参与低轨卫星星座设计 · 覆盖 288 颗卫星</div>
+          <p class="ind-desc">
+            加入 <strong>星际探索科技</strong>（北京），参与"天网"低轨卫星通信星座项目。负责卫星轨道设计与通信链路预算，设计 12 个轨道面 × 24 颗卫星的组网方案，实现全球 85°N–85°S 连续覆盖。主导星间激光链路预算分析。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🛰️ <strong>卫星规划</strong> 288 颗</span>
+            <span class="ind-data-item">🌍 <strong>覆盖范围</strong> 全球 98%</span>
+            <span class="ind-data-item">📡 <strong>链路带宽</strong> 10 Gbps</span>
+          </div>
         </div>
 
-        <div class="industry-card reveal reveal-delay-2">
-          <span class="card-icon">🏭</span>
-          <h3>制造业</h3>
-          <div class="card-sub">Manufacturing · Excellence</div>
-          <p>精益生产、智能制造、供应链重构。中国制造的升级，有我一份力。</p>
+        <div class="ind-card reveal d8">
+          <span class="ind-icon">🏭</span>
+          <h3>制造业 · 智能制造</h3>
+          <div class="ind-role">Smart Manufacturing Lead · 2022–至今</div>
+          <div class="ind-highlight">✦ 落地 5 座智能工厂 · 产能提升 240%</div>
+          <p class="ind-desc">
+            加入 <strong>智造未来集团</strong>（佛山），主导"灯塔工厂"数字化转型。落地 5 座智能工厂，部署 MES/SCADA/IIoT 全栈系统。其中佛山顺德工厂通过工信部"智能制造标杆企业"认定，人均产值从 ¥78 万提升至 ¥263 万。OEE 从 62% 提升至 89%。
+          </p>
+          <div class="ind-data">
+            <span class="ind-data-item">🏭 <strong>智能工厂</strong> 5 座</span>
+            <span class="ind-data-item">📈 <strong>人均产值</strong> ¥263 万</span>
+            <span class="ind-data-item">⚙️ <strong>OEE</strong> 89%</span>
+          </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section id="journey">
+    <div class="container">
+      <h2 class="section-title reveal"><span class="g">飞凡历程</span></h2>
+      <p class="section-sub reveal">2016 → 2026 · A DECADE OF CONQUEST</p>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot tl-dot-1"></div>
+          <div class="tl-content">
+            <span class="tl-year">2016–2017</span>
+            <h4>起点 · 金融圈</h4>
+            <p>以实习生身份加入锐石资本，3 个月转正，6 个月成为最年轻的量化分析师。"猎户座"模型雏形诞生。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot tl-dot-2"></div>
+          <div class="tl-content">
+            <span class="tl-year">2018–2019</span>
+            <h4>爆发 · 并行跨界</h4>
+            <p>同时推进医疗信息化和房地产两个行业。白天跑工地，晚上写代码。创立星流科技，开始互联网征途。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot tl-dot-3"></div>
+          <div class="tl-content">
+            <span class="tl-year">2020–2022</span>
+            <h4>纵深 · 硬核科技</h4>
+            <p>进军生物科学（基因工程）和电气工程（新能源并网）。从代码到基因，从软件到电力——认知边界再次突破。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot tl-dot-4"></div>
+          <div class="tl-content">
+            <span class="tl-year">2023–至今</span>
+            <h4>星辰 · 永不止步</h4>
+            <p>宇宙探索（航天工程）和智能制造双线作战。第八个行业已登顶，但飞凡从不停留在任何一个巅峰。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -761,92 +550,45 @@
   <!-- ===== PHILOSOPHY ===== -->
   <section id="philosophy">
     <div class="container">
-      <p class="philosophy-text reveal">
-        我从不相信<span class="em">天赋</span>。<br>
-        我只相信<span class="em">方法 × 强度 × 时间</span>。<br>
+      <p class="quote-text reveal">
+        我从不相信<span class="e">天赋</span>。<br>
+        我相信的是：<span class="e">正确的方法 × 极致的强度 × 足够的时间</span>。<br>
         当这三者同时拉满，<br>
-        没有跨不过的行业，<br>
-        没有到不了的<span class="em">巅峰</span>。
+        没有什么行业是跨不过去的，<br>
+        没有什么巅峰是到不了的。
       </p>
-      <p class="philosophy-author reveal">—— 陈飞凡 · 飞凡哲学</p>
-    </div>
-  </section>
-
-  <!-- ===== JOURNEY ===== -->
-  <section id="journey">
-    <div class="container">
-      <h2 class="section-title reveal"><span class="gradient">进化之路</span></h2>
-      <p class="section-sub reveal">FROM ZERO TO PEAK, AGAIN AND AGAIN.</p>
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot timeline-dot-1"></div>
-          <div class="timeline-content">
-            <span class="year">2018</span>
-            <h4>金融 · 初露锋芒</h4>
-            <p>以最年轻的姿态杀入金融圈，量化模型跑赢大盘。第一站，就是巅峰。</p>
-          </div>
-        </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot timeline-dot-2"></div>
-          <div class="timeline-content">
-            <span class="year">2019</span>
-            <h4>跨界 · 全面出击</h4>
-            <p>互联网、医疗、房地产三线并进。别人用十年积累一个行业，我用一年打穿三个。</p>
-          </div>
-        </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot timeline-dot-3"></div>
-          <div class="timeline-content">
-            <span class="year">2021</span>
-            <h4>硬核 · 技术纵深</h4>
-            <p>电气工程 + 生物科学 + 制造业。从软到硬，从代码到电路，从分子到机床。</p>
-          </div>
-        </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot timeline-dot-4"></div>
-          <div class="timeline-content">
-            <span class="year">2024</span>
-            <h4>星辰 · 永不止步</h4>
-            <p>宇宙探索领域布局。第八个行业，第八个巅峰——然后继续。</p>
-          </div>
-        </div>
-      </div>
+      <p class="quote-auth reveal">—— 陈飞凡</p>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section id="contact">
     <div class="container">
-      <h2 class="section-title reveal"><span class="gradient">联系飞凡</span></h2>
-      <p style="text-align:center; color:rgba(255,255,255,0.3); font-size:1rem; letter-spacing:1px;" class="reveal">
-        跨界合作 · 深度交流 · 认知碰撞
+      <h2 class="section-title reveal"><span class="g">联系飞凡</span></h2>
+      <p style="text-align:center; color:rgba(255,255,255,0.25); font-size:0.95rem; letter-spacing:1px;" class="reveal">
+        跨界合作 · 思想碰撞 · 见证不凡
       </p>
       <div class="contact-links reveal">
-        <a href="https://github.com/chenff-123" target="_blank" class="contact-card">
-          <span class="icon">🐙</span> GitHub
-        </a>
-        <a href="mailto:chenff-123@users.noreply.github.com" class="contact-card">
-          <span class="icon">✉️</span> Email
-        </a>
-        <a href="#" class="contact-card" onclick="alert('加我微信，备注"飞凡" 😎'); return false;">
-          <span class="icon">💬</span> 微信
-        </a>
+        <a href="https://github.com/chenff-123" target="_blank" class="contact-card"><span class="ci">🐙</span> GitHub</a>
+        <a href="mailto:chenff-123@users.noreply.github.com" class="contact-card"><span class="ci">✉️</span> Email</a>
+        <a href="#" class="contact-card" onclick="alert('来加微信，备注「飞凡」😎'); return false;"><span class="ci">💬</span> 微信</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- ===== DISCLAIMER (Bottom) ===== -->
+  <div class="disclaimer-bar">
+    <p>⚠️ <strong>纯属娱乐声明：</strong>本网站（包括但不限于所有数据、公司名称、项目经历、工作履历）均为虚构内容，仅用于展示和娱乐目的。如有雷同，纯属巧合。任何读者不应将本站内容视为真实信息。</p>
+  </div>
+
   <footer>
-    <p>© 2026 陈飞凡 · 不设限，不止步</p>
+    <p>© 2026 陈飞凡 · 本网站内容纯属虚构</p>
   </footer>
 
   <script>
     // ===== CURSOR GLOW =====
     const glow = document.getElementById('cursor-glow');
-    document.addEventListener('mousemove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-    });
+    document.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
 
     // ===== PARTICLES =====
     const canvas = document.getElementById('particle-canvas');
@@ -854,149 +596,88 @@
     let particles = [];
     let mouse = { x: null, y: null, radius: 150 };
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
     class Particle {
-      constructor() {
-        this.reset();
-      }
+      constructor() { this.reset(); }
       reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
         this.size = Math.random() * 2.5 + 0.3;
         this.speedX = (Math.random() - 0.5) * 0.6;
         this.speedY = (Math.random() - 0.5) * 0.6;
-        // 随机颜色：紫、粉、金、青
-        const colors = [
-          [168, 85, 247],
-          [236, 72, 153],
-          [245, 158, 11],
-          [16, 185, 129]
-        ];
+        const colors = [[168,85,247],[236,72,153],[245,158,11],[16,185,129]];
         const c = colors[Math.floor(Math.random() * colors.length)];
-        this.color = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${Math.random() * 0.3 + 0.1})`;
+        this.color = `rgba(${c[0]},${c[1]},${c[2]},${Math.random() * 0.3 + 0.1})`;
       }
       update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-          this.reset();
-        }
+        this.x += this.speedX; this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
         if (mouse.x !== null) {
-          const dx = this.x - mouse.x;
-          const dy = this.y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const dx = this.x - mouse.x, dy = this.y - mouse.y, dist = Math.sqrt(dx*dx+dy*dy);
           if (dist < mouse.radius) {
-            const angle = Math.atan2(dy, dx);
-            const force = (mouse.radius - dist) / mouse.radius;
-            this.x += Math.cos(angle) * force * 3;
-            this.y += Math.sin(angle) * force * 3;
+            const angle = Math.atan2(dy, dx), force = (mouse.radius - dist) / mouse.radius;
+            this.x += Math.cos(angle) * force * 3; this.y += Math.sin(angle) * force * 3;
           }
         }
       }
-      draw() {
-        ctx.fillStyle = this.color;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
     }
 
     function initParticles() {
       const count = Math.min(Math.floor((canvas.width * canvas.height) / 7000), 150);
-      particles = [];
-      for (let i = 0; i < count; i++) particles.push(new Particle());
+      particles = []; for (let i = 0; i < count; i++) particles.push(new Particle());
     }
 
     function connectParticles() {
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a + 1; b < particles.length; b++) {
-          const dx = particles[a].x - particles[b].x;
-          const dy = particles[a].y - particles[b].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            const alpha = 0.06 * (1 - dist / 120);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
-            ctx.lineWidth = 0.5;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.stroke();
-          }
+      for (let a = 0; a < particles.length; a++) for (let b = a+1; b < particles.length; b++) {
+        const dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y, dist = Math.sqrt(dx*dx+dy*dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(168,85,247,${0.06*(1-dist/120)})`; ctx.lineWidth = 0.5;
+          ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke();
         }
       }
     }
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      connectParticles();
-      requestAnimationFrame(animateParticles);
-    }
-
-    canvas.addEventListener('mousemove', e => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-    canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
-
-    initParticles();
-    animateParticles();
+    function animateParticles() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); connectParticles(); requestAnimationFrame(animateParticles); }
+    canvas.addEventListener('mousemove', e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+    canvas.addEventListener('mouseleave', ()=>{mouse.x=null;mouse.y=null;});
+    initParticles(); animateParticles();
 
     // ===== TYPEWRITER =====
     const phrases = [
-      '金融、医疗、房地产——我都做到了<span class="highlight-word">顶尖</span>。',
-      '生物科学、电气工程、互联网——下一个。',
-      '宇宙探索、制造业——<span class="highlight-word">第八个巅峰</span>，已到达。',
-      '八条赛道，八个巅峰。<span class="highlight-word">这就是飞凡。</span>',
-      '不信天赋，只信<span class="highlight-word">方法 × 强度 × 时间</span>。',
+      '💰 金融：管理 ¥12.8 亿量化基金，年化超额 23.7%。',
+      '🏥 医疗：47 家三甲医院，供应链成本降 32%。',
+      '🏢 房地产：操盘 ¥86 亿，去化率 91%。',
+      '🧬 生物科学：CRISPR 效率提升 340%，3 篇论文。',
+      '⚡ 电气工程：3 座智能变电站，并网效率 99.7%。',
+      '🌐 互联网：DAU 280 万，B 轮 ¥2.6 亿。',
+      '🚀 宇宙探索：288 颗卫星星座，全球覆盖。',
+      '🏭 制造业：5 座智能工厂，产能提升 240%。',
+      '<span class="highlight-word">八条赛道，八个巅峰。这就是飞凡。</span>',
     ];
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    const typingEl = document.getElementById('typing-text');
-
+    let pi = 0, ci = 0, del = false;
+    const te = document.getElementById('typing-text');
     function typeEffect() {
-      const current = phrases[phraseIdx];
-      if (!isDeleting) {
-        typingEl.innerHTML = current.substring(0, charIdx + 1) + '<span class="cursor"></span>';
-        charIdx++;
-        if (charIdx === current.length) {
-          setTimeout(() => { isDeleting = true; typeEffect(); }, 2500);
-          return;
-        }
-        setTimeout(typeEffect, 70 + Math.random() * 50);
+      const cur = phrases[pi];
+      if (!del) {
+        te.innerHTML = cur.substring(0,ci+1) + '<span class="cursor"></span>'; ci++;
+        if (ci === cur.length) { setTimeout(()=>{del=true;typeEffect();},2000); return; }
+        setTimeout(typeEffect, 60+Math.random()*50);
       } else {
-        typingEl.innerHTML = current.substring(0, charIdx - 1) + '<span class="cursor"></span>';
-        charIdx--;
-        if (charIdx === 0) {
-          isDeleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
-          setTimeout(typeEffect, 400);
-          return;
-        }
-        setTimeout(typeEffect, 30 + Math.random() * 20);
+        te.innerHTML = cur.substring(0,ci-1) + '<span class="cursor"></span>'; ci--;
+        if (ci === 0) { del=false; pi=(pi+1)%phrases.length; setTimeout(typeEffect,400); return; }
+        setTimeout(typeEffect, 25+Math.random()*20);
       }
     }
     typeEffect();
 
     // ===== REVEAL ON SCROLL =====
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    revealEls.forEach(el => observer.observe(el));
+    const rv = document.querySelectorAll('.reveal');
+    const ob = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active');});},{threshold:0.1});
+    rv.forEach(el=>ob.observe(el));
   </script>
-
 </body>
 </html>
