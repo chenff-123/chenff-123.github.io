@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>陈凡 | Chen Fan</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <title>陈飞凡 | Feifan Chen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⟁</text></svg>">
   <style>
     /* ===== RESET ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0a0a0f;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #050508;
       color: #e0e0e0;
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    /* ===== CANVAS BG (Particles) ===== */
+    /* ===== CANVAS BG (Cosmic Particles) ===== */
     #particle-canvas {
       position: fixed;
       top: 0; left: 0;
@@ -27,9 +27,22 @@
     }
 
     /* ===== SCROLL BAR ===== */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0a0a0f; }
-    ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 3px; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #050508; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#f0f, #0ff); border-radius: 3px; }
+
+    /* ===== CURSOR GLOW ===== */
+    #cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(100,0,255,0.06), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: left 0.1s ease, top 0.1s ease;
+    }
 
     /* ===== SECTIONS ===== */
     section {
@@ -40,11 +53,11 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 80px 20px;
+      padding: 100px 20px;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1100px;
       width: 100%;
     }
 
@@ -53,45 +66,70 @@
       min-height: 100vh;
       justify-content: center;
       text-align: center;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120,0,255,0.15), transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
     }
 
     .hero-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 20px;
-      border: 1px solid rgba(255, 215, 0, 0.3);
+      border: 1px solid rgba(150, 0, 255, 0.3);
       border-radius: 50px;
-      font-size: 0.85rem;
-      color: #ffd700;
-      letter-spacing: 4px;
+      font-size: 0.8rem;
+      color: #a855f7;
+      letter-spacing: 3px;
       text-transform: uppercase;
       margin-bottom: 30px;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(8px);
+      background: rgba(150, 0, 255, 0.05);
       animation: fadeInDown 1s ease;
     }
 
     .hero-name {
-      font-size: clamp(3rem, 10vw, 7rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #ffd700 0%, #ff6b35 50%, #ff2d55 100%);
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 30%, #f59e0b 60%, #10b981 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       animation: fadeInUp 1s ease 0.2s both;
-      line-height: 1.1;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      text-shadow: none;
+      filter: drop-shadow(0 0 60px rgba(168, 85, 247, 0.15));
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 2.5vw, 1.5rem);
-      color: rgba(255,255,255,0.6);
-      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: rgba(255,255,255,0.5);
+      margin-top: 16px;
       animation: fadeInUp 1s ease 0.4s both;
+      letter-spacing: 1px;
     }
 
     .hero-typing {
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      margin-top: 30px;
+      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      margin-top: 24px;
       min-height: 2.5rem;
-      color: #ffd700;
       font-weight: 300;
       animation: fadeInUp 1s ease 0.6s both;
     }
@@ -100,35 +138,60 @@
       display: inline-block;
       width: 3px;
       height: 1.2em;
-      background: #ffd700;
+      background: #a855f7;
       margin-left: 4px;
       animation: blink 0.8s step-end infinite;
     }
 
     @keyframes blink { 50% { opacity: 0; } }
 
+    .hero-typing .highlight-word {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
     .hero-cta {
       margin-top: 50px;
       animation: fadeInUp 1s ease 0.8s both;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .hero-cta a {
       display: inline-block;
       padding: 14px 40px;
-      border: 2px solid #ffd700;
       border-radius: 50px;
-      color: #ffd700;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
       letter-spacing: 1px;
       transition: all 0.3s ease;
     }
 
-    .hero-cta a:hover {
-      background: #ffd700;
-      color: #0a0a0f;
-      box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+    .hero-cta .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+    }
+
+    .hero-cta .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+    }
+
+    .hero-cta .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+    }
+
+    .hero-cta .btn-outline:hover {
+      border-color: #a855f7;
+      color: #a855f7;
     }
 
     .scroll-indicator {
@@ -138,16 +201,14 @@
       transform: translateX(-50%);
       animation: fadeInUp 1s ease 1s both, bounce 2s ease infinite 1.5s;
     }
-
     .scroll-indicator span {
       display: block;
       width: 24px;
       height: 40px;
-      border: 2px solid rgba(255,215,0,0.4);
+      border: 2px solid rgba(168,85,247,0.4);
       border-radius: 12px;
       position: relative;
     }
-
     .scroll-indicator span::after {
       content: '';
       position: absolute;
@@ -156,16 +217,14 @@
       transform: translateX(-50%);
       width: 4px;
       height: 10px;
-      background: #ffd700;
+      background: #a855f7;
       border-radius: 2px;
       animation: scrollDot 2s ease infinite;
     }
-
     @keyframes scrollDot {
       0% { transform: translateX(-50%) translateY(0); opacity: 1; }
       100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
     }
-
     @keyframes bounce {
       0%, 100% { transform: translateX(-50%) translateY(0); }
       50% { transform: translateX(-50%) translateY(8px); }
@@ -173,141 +232,132 @@
 
     /* ===== SECTION TITLES ===== */
     .section-title {
-      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
       text-align: center;
       margin-bottom: 60px;
       position: relative;
     }
-
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, #ffd700, #ff6b35);
-      margin: 16px auto 0;
-      border-radius: 2px;
-    }
-
-    .section-title span {
-      background: linear-gradient(135deg, #ffd700, #ff6b35);
+    .section-title .gradient {
+      background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .section-sub {
+      text-align: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 1rem;
+      margin-top: -40px;
+      margin-bottom: 60px;
+      letter-spacing: 2px;
+    }
 
     /* ===== ABOUT ===== */
-    .about-grid {
+    #about {
+      background: radial-gradient(ellipse at 30% 50%, rgba(168,85,247,0.03), transparent 60%);
+    }
+
+    .about-content {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: start;
     }
 
     @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-content { grid-template-columns: 1fr; text-align: center; }
     }
 
-    .about-avatar {
+    .about-avatar-frame {
+      position: relative;
       width: 280px;
       height: 280px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffd70022, #ff6b3522);
-      border: 2px solid rgba(255,215,0,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 6rem;
       margin: 0 auto;
-      position: relative;
-      overflow: hidden;
     }
 
-    .about-avatar::before {
-      content: '';
+    .about-avatar-frame .ring {
       position: absolute;
-      inset: -2px;
+      inset: -4px;
       border-radius: 50%;
-      background: conic-gradient(transparent, #ffd700, transparent, #ff6b35, transparent);
-      animation: spin 4s linear infinite;
+      background: conic-gradient(#a855f7, #ec4899, #f59e0b, #10b981, #a855f7);
+      animation: spin 6s linear infinite;
       z-index: -1;
-    }
-
-    .about-avatar .avatar-inner {
-      width: 270px;
-      height: 270px;
-      border-radius: 50%;
-      background: #0a0a0f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    .about-text h2 {
-      font-size: 2rem;
-      margin-bottom: 16px;
+    .about-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0a0a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      border: 3px solid rgba(255,255,255,0.05);
     }
 
-    .about-text h2 .highlight {
-      background: linear-gradient(135deg, #ffd700, #ff6b35);
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .about-text .highlight-name {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
     .about-text p {
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 16px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 14px;
       font-size: 1.05rem;
     }
 
-    .about-stats {
+    .about-tags {
       display: flex;
-      gap: 30px;
-      margin-top: 30px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
     }
 
     @media (max-width: 768px) {
-      .about-stats { justify-content: center; }
+      .about-tags { justify-content: center; }
     }
 
-    .stat-item {
-      text-align: center;
+    .about-tag {
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(168,85,247,0.2);
+      background: rgba(168,85,247,0.05);
+      color: #c084fc;
     }
 
-    .stat-number {
-      font-size: 2.2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ffd700, #ff6b35);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* ===== INDUSTRIES GRID ===== */
+    #industries {
+      background: radial-gradient(ellipse at 70% 50%, rgba(236,72,153,0.03), transparent 60%);
     }
 
-    .stat-label {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.5);
-      margin-top: 4px;
-    }
-
-    /* ===== INDUSTRIES / TIMELINE ===== */
-    .industries {
+    .industries-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
     .industry-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      border: 1px solid rgba(255,255,255,0.05);
+      background: linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+      border: 1px solid rgba(255,255,255,0.04);
       border-radius: 16px;
-      padding: 36px 28px;
-      transition: all 0.4s ease;
+      padding: 32px 24px;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
       position: relative;
       overflow: hidden;
+      cursor: default;
     }
 
     .industry-card::before {
@@ -316,122 +366,231 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, #ffd700, #ff6b35);
+      height: 100%;
+      background: linear-gradient(135deg, 
+        rgba(168,85,247,0.05), 
+        rgba(236,72,153,0.03), 
+        transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .industry-card:hover::before { opacity: 1; }
+
+    .industry-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        #a855f7, 
+        #ec4899, 
+        #f59e0b, 
+        transparent);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.4s ease;
+      transition: transform 0.5s ease;
     }
 
-    .industry-card:hover::before { transform: scaleX(1); }
+    .industry-card:hover::after { transform: scaleX(1); }
 
     .industry-card:hover {
-      border-color: rgba(255,215,0,0.2);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      transform: translateY(-6px);
+      border-color: rgba(168,85,247,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
 
-    .industry-icon {
+    .card-icon {
       font-size: 2.5rem;
       margin-bottom: 16px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .industry-card:hover .card-icon {
+      transform: scale(1.15);
     }
 
     .industry-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 8px;
-    }
-
-    .industry-card .industry-tag {
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: 4px;
-      font-size: 0.75rem;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
       font-weight: 600;
+    }
+
+    .industry-card .card-sub {
+      font-size: 0.75rem;
+      color: rgba(168,85,247,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
       margin-bottom: 12px;
-    }
-
-    .tag-top {
-      background: rgba(255,215,0,0.15);
-      color: #ffd700;
-    }
-
-    .tag-pioneer {
-      background: rgba(255,107,53,0.15);
-      color: #ff6b35;
-    }
-
-    .tag-pro {
-      background: rgba(0,200,255,0.15);
-      color: #00c8ff;
+      font-weight: 600;
     }
 
     .industry-card p {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.95rem;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.88rem;
     }
 
-    /* ===== QUOTE ===== */
-    #quote {
-      min-height: 50vh;
-      justify-content: center;
+    /* ===== PHILOSOPHY ===== */
+    #philosophy {
+      min-height: 60vh;
+      background: radial-gradient(ellipse at center, rgba(245,158,11,0.03), transparent 60%);
       text-align: center;
-      background: radial-gradient(ellipse at center, rgba(255,215,0,0.03), transparent);
     }
 
-    .quote-text {
-      font-size: clamp(1.5rem, 4vw, 2.8rem);
+    .philosophy-text {
+      font-size: clamp(1.4rem, 3.5vw, 2.5rem);
       font-weight: 300;
-      font-style: italic;
-      line-height: 1.4;
+      line-height: 1.6;
       max-width: 800px;
       margin: 0 auto;
     }
 
-    .quote-text::before { content: '"'; }
-    .quote-text::after { content: '"'; }
-
-    .quote-author {
-      margin-top: 20px;
-      color: #ffd700;
-      font-style: normal;
+    .philosophy-text .em {
+      background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       font-weight: 600;
+    }
+
+    .philosophy-author {
+      margin-top: 24px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 2px;
+    }
+
+    /* ===== TIMELINE ===== */
+    #journey {
+      background: radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.03), transparent 60%);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #a855f7, #ec4899, #f59e0b, #10b981);
+      opacity: 0.3;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .timeline::before { left: 20px; }
+      .timeline-item,
+      .timeline-item:nth-child(odd) {
+        flex-direction: row;
+        text-align: left;
+        padding-left: 50px;
+      }
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #a855f7;
+      flex-shrink: 0;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      border: 3px solid #050508;
+    }
+
+    .timeline-dot-1 { background: #a855f7; box-shadow: 0 0 12px rgba(168,85,247,0.5); }
+    .timeline-dot-2 { background: #ec4899; box-shadow: 0 0 12px rgba(236,72,153,0.5); }
+    .timeline-dot-3 { background: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.5); }
+    .timeline-dot-4 { background: #10b981; box-shadow: 0 0 12px rgba(16,185,129,0.5); }
+
+    @media (max-width: 640px) {
+      .timeline-dot { left: 20px; }
+    }
+
+    .timeline-content {
+      width: calc(50% - 40px);
+      padding: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-content { width: 100%; padding: 12px 0; }
+    }
+
+    .timeline-content .year {
+      font-size: 0.8rem;
+      color: #a855f7;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.1rem;
+      margin: 4px 0 6px;
+    }
+
+    .timeline-content p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.85rem;
     }
 
     /* ===== CONTACT ===== */
     #contact {
-      min-height: 70vh;
+      min-height: 60vh;
+      background: radial-gradient(ellipse at center, rgba(168,85,247,0.03), transparent 60%);
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 20px;
+      gap: 16px;
       margin-top: 40px;
     }
 
     .contact-card {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 16px 28px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
+      gap: 10px;
+      padding: 14px 26px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
       border-radius: 12px;
       text-decoration: none;
       color: #e0e0e0;
       transition: all 0.3s ease;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .contact-card:hover {
-      border-color: #ffd700;
-      background: rgba(255,215,0,0.05);
+      border-color: #a855f7;
+      background: rgba(168,85,247,0.05);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255,215,0,0.1);
+      box-shadow: 0 8px 24px rgba(168,85,247,0.08);
     }
 
-    .contact-card .icon { font-size: 1.5rem; }
+    .contact-card .icon { font-size: 1.4rem; }
 
     /* ===== FOOTER ===== */
     footer {
@@ -439,9 +598,10 @@
       z-index: 1;
       text-align: center;
       padding: 40px 20px;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      color: rgba(255,255,255,0.3);
-      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      color: rgba(255,255,255,0.15);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
     }
 
     /* ===== ANIMATIONS ===== */
@@ -449,38 +609,46 @@
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== FADE-IN ON SCROLL ===== */
+    /* ===== REVEAL ON SCROLL ===== */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
-      transition: all 0.8s ease;
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.active {
       opacity: 1;
       transform: translateY(0);
     }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
   </style>
 </head>
 <body>
 
-  <!-- ===== PARTICLE CANVAS ===== -->
+  <div id="cursor-glow"></div>
   <canvas id="particle-canvas"></canvas>
 
   <!-- ===== HERO ===== -->
   <section id="hero">
-    <div class="hero-badge">Est. 1999</div>
-    <h1 class="hero-name">陈凡</h1>
-    <p class="hero-sub">Chen Fan · 26岁 · 跨行业顶尖玩家</p>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">⟁ 多元 · 极致 · 巅峰</div>
+    <h1 class="hero-name">陈飞凡</h1>
+    <p class="hero-sub">Feifan Chen · 26岁 · 八行业登顶者</p>
     <div class="hero-typing" id="typing-text"></div>
     <div class="hero-cta">
-      <a href="#about">探索更多 ↓</a>
+      <a href="#about" class="btn-primary">探索 →</a>
+      <a href="#industries" class="btn-outline">行业版图</a>
     </div>
     <div class="scroll-indicator"><span></span></div>
   </section>
@@ -488,37 +656,35 @@
   <!-- ===== ABOUT ===== -->
   <section id="about">
     <div class="container">
-      <h2 class="section-title reveal"><span>About</span></h2>
-      <div class="about-grid">
+      <h2 class="section-title reveal"><span class="gradient">直面飞凡</span></h2>
+      <p class="section-sub reveal">THE MAN BEHIND THE LEGEND</p>
+      <div class="about-content">
         <div class="reveal">
-          <div class="about-avatar">
-            <div class="avatar-inner">⚡</div>
+          <div class="about-avatar-frame">
+            <div class="ring"></div>
+            <div class="about-avatar" style="font-size:3.8rem; font-weight:800;">
+              <span style="background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">飞</span>
+              <span style="background:linear-gradient(135deg,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">凡</span>
+            </div>
           </div>
         </div>
         <div class="about-text reveal">
-          <h2>凡哥，<span class="highlight">不止一面</span></h2>
+          <h2>我是 <span class="highlight-name">陈飞凡</span></h2>
           <p>
-            26 岁，坐标中国。不懂"安分"两个字怎么写。
+            26 岁。八条赛道，八个巅峰。我不信"隔行如隔山"，我只信方法论可以迁移，认知可以降维打击。
           </p>
           <p>
-            从技术到商务，从工程项目到行业投标，从一线实操到顶层决策——我干过的行业，没有停留在"及格"的。要么不做，要做就干到最顶尖。
+            从金融市场的数字博弈，到生物科学的微观世界；从房地产的钢筋水泥，到宇宙探索的星辰大海——每一个领域我不仅进去了，而且站到了最上面。
           </p>
           <p>
-            现在深耕光伏领域，组件投标是我的主战场。但你要是觉得我就这点本事，那咱俩还不熟。
+            不是天才，是偏执。每个行业投入 10,000 小时的深度，再用跨领域的视角打出降维一击。这才是我的核心武器。
           </p>
-          <div class="about-stats">
-            <div class="stat-item">
-              <div class="stat-number">6+</div>
-              <div class="stat-label">跨足行业</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">∞</div>
-              <div class="stat-label">学习曲线</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">TOP</div>
-              <div class="stat-label">行业位次</div>
-            </div>
+          <div class="about-tags">
+            <span class="about-tag">🧠 跨界思维</span>
+            <span class="about-tag">⚡ 极致主义</span>
+            <span class="about-tag">🎯 目标驱动</span>
+            <span class="about-tag">🌐 全球视野</span>
+            <span class="about-tag">📈 数据决策</span>
           </div>
         </div>
       </div>
@@ -528,71 +694,132 @@
   <!-- ===== INDUSTRIES ===== -->
   <section id="industries">
     <div class="container">
-      <h2 class="section-title reveal"><span>足迹 · 行业版图</span></h2>
-      <div class="industries">
+      <h2 class="section-title reveal"><span class="gradient">八大行业 · 顶尖版图</span></h2>
+      <p class="section-sub reveal">EIGHT INDUSTRIES. ONE STANDARD: PEAK.</p>
+      <div class="industries-grid">
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">☀️</div>
-          <h3>光伏 · 投标专家</h3>
-          <span class="industry-tag tag-top">Top Tier</span>
-          <p>组件投标全流程掌控，从标书编制到商务谈判，干的是真金白银的活。市场走向、成本结构、竞争对手——门儿清。</p>
+        <div class="industry-card reveal reveal-delay-1">
+          <span class="card-icon">💰</span>
+          <h3>金融</h3>
+          <div class="card-sub">Finance · Tier 1</div>
+          <p>二级市场、量化策略、风险建模。数字不会说谎，我用回报率说话。</p>
         </div>
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">🏗️</div>
-          <h3>工程项目管理</h3>
-          <span class="industry-tag tag-pioneer">实战派</span>
-          <p>从工地到会议室，从前端执行到后端交付。管过项目、排过工期、怼过甲方的真实汉子。</p>
+        <div class="industry-card reveal reveal-delay-2">
+          <span class="card-icon">🏥</span>
+          <h3>医疗</h3>
+          <div class="card-sub">Healthcare · Innovation</div>
+          <p>医疗信息化、设备供应链、临床路径优化。不只是懂医，更懂怎么让医疗更高效。</p>
         </div>
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">💻</div>
-          <h3>技术开发</h3>
-          <span class="industry-tag tag-pro">Full Stack</span>
-          <p>不只是会用工具，是能自己造工具。自动化、数据处理、效率工具——技术永远是为业务服务的。</p>
+        <div class="industry-card reveal reveal-delay-3">
+          <span class="card-icon">🏢</span>
+          <h3>房地产</h3>
+          <div class="card-sub">Real Estate · Full Cycle</div>
+          <p>项目定位、成本管控、营销策略。从拿地到交付，全链条跑通过的人。</p>
         </div>
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">📊</div>
-          <h3>商务 · 供应链</h3>
-          <span class="industry-tag tag-top">Top Tier</span>
-          <p>成本测算、供应商谈判、合同条款——商业嗅觉不是学校里学的，是在真刀真枪的市场里练出来的。</p>
+        <div class="industry-card reveal reveal-delay-4">
+          <span class="card-icon">🧬</span>
+          <h3>生物科学</h3>
+          <div class="card-sub">BioScience · Frontier</div>
+          <p>基因编辑、生物信息学、实验室自动化。前沿不是用来仰望的，是用来征服的。</p>
         </div>
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">🧠</div>
-          <h3>策略 · 咨询</h3>
-          <span class="industry-tag tag-pioneer">多面手</span>
-          <p>跨领域经验带来的独特视角。能写方案能落地，能干脏活能想战略——这就是"顶尖"的含义。</p>
+        <div class="industry-card reveal reveal-delay-5">
+          <span class="card-icon">⚡</span>
+          <h3>电气工程</h3>
+          <div class="card-sub">Electrical · Systems</div>
+          <p>电力系统、自动化控制、新能源并网。电流过的每条路，我都熟。</p>
         </div>
 
-        <div class="industry-card reveal">
-          <div class="industry-icon">🔥</div>
-          <h3>持续进化中...</h3>
-          <span class="industry-tag tag-pro">未完待续</span>
-          <p>26岁只是个开始。下一个行业、下一个赛道、下一个巅峰——已经在路上了。</p>
+        <div class="industry-card reveal reveal-delay-6">
+          <span class="card-icon">🌐</span>
+          <h3>互联网</h3>
+          <div class="card-sub">Internet · Full Stack</div>
+          <p>产品、技术、运营、增长。互联网的每一个环节，都亲手做过、做好过。</p>
+        </div>
+
+        <div class="industry-card reveal reveal-delay-1">
+          <span class="card-icon">🚀</span>
+          <h3>宇宙探索</h3>
+          <div class="card-sub">Space · Beyond</div>
+          <p>航天工程、卫星通信、深空探测。人类的未来在群星之间，我先一步去了。</p>
+        </div>
+
+        <div class="industry-card reveal reveal-delay-2">
+          <span class="card-icon">🏭</span>
+          <h3>制造业</h3>
+          <div class="card-sub">Manufacturing · Excellence</div>
+          <p>精益生产、智能制造、供应链重构。中国制造的升级，有我一份力。</p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== QUOTE ===== -->
-  <section id="quote">
+  <!-- ===== PHILOSOPHY ===== -->
+  <section id="philosophy">
     <div class="container">
-      <p class="quote-text reveal">
-        不是天才，只是每一件事都认真到偏执。
+      <p class="philosophy-text reveal">
+        我从不相信<span class="em">天赋</span>。<br>
+        我只相信<span class="em">方法 × 强度 × 时间</span>。<br>
+        当这三者同时拉满，<br>
+        没有跨不过的行业，<br>
+        没有到不了的<span class="em">巅峰</span>。
       </p>
-      <p class="quote-author reveal">—— 陈凡</p>
+      <p class="philosophy-author reveal">—— 陈飞凡 · 飞凡哲学</p>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section id="journey">
+    <div class="container">
+      <h2 class="section-title reveal"><span class="gradient">进化之路</span></h2>
+      <p class="section-sub reveal">FROM ZERO TO PEAK, AGAIN AND AGAIN.</p>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot timeline-dot-1"></div>
+          <div class="timeline-content">
+            <span class="year">2018</span>
+            <h4>金融 · 初露锋芒</h4>
+            <p>以最年轻的姿态杀入金融圈，量化模型跑赢大盘。第一站，就是巅峰。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot timeline-dot-2"></div>
+          <div class="timeline-content">
+            <span class="year">2019</span>
+            <h4>跨界 · 全面出击</h4>
+            <p>互联网、医疗、房地产三线并进。别人用十年积累一个行业，我用一年打穿三个。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot timeline-dot-3"></div>
+          <div class="timeline-content">
+            <span class="year">2021</span>
+            <h4>硬核 · 技术纵深</h4>
+            <p>电气工程 + 生物科学 + 制造业。从软到硬，从代码到电路，从分子到机床。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot timeline-dot-4"></div>
+          <div class="timeline-content">
+            <span class="year">2024</span>
+            <h4>星辰 · 永不止步</h4>
+            <p>宇宙探索领域布局。第八个行业，第八个巅峰——然后继续。</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section id="contact">
     <div class="container">
-      <h2 class="section-title reveal"><span>联系凡哥</span></h2>
-      <p style="text-align:center; color:rgba(255,255,255,0.5); font-size:1.1rem;" class="reveal">
-        合作？交流？还是单纯想认识一下？都欢迎。
+      <h2 class="section-title reveal"><span class="gradient">联系飞凡</span></h2>
+      <p style="text-align:center; color:rgba(255,255,255,0.3); font-size:1rem; letter-spacing:1px;" class="reveal">
+        跨界合作 · 深度交流 · 认知碰撞
       </p>
       <div class="contact-links reveal">
         <a href="https://github.com/chenff-123" target="_blank" class="contact-card">
@@ -601,7 +828,7 @@
         <a href="mailto:chenff-123@users.noreply.github.com" class="contact-card">
           <span class="icon">✉️</span> Email
         </a>
-        <a href="#" class="contact-card" onclick="alert('微信：找凡哥要个二维码啊 😎'); return false;">
+        <a href="#" class="contact-card" onclick="alert('加我微信，备注"飞凡" 😎'); return false;">
           <span class="icon">💬</span> 微信
         </a>
       </div>
@@ -610,15 +837,22 @@
 
   <!-- ===== FOOTER ===== -->
   <footer>
-    <p>© 2026 陈凡 · Built with 🔥</p>
+    <p>© 2026 陈飞凡 · 不设限，不止步</p>
   </footer>
 
   <script>
+    // ===== CURSOR GLOW =====
+    const glow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
     // ===== PARTICLES =====
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    let mouse = { x: null, y: null, radius: 120 };
+    let mouse = { x: null, y: null, radius: 150 };
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -629,19 +863,30 @@
 
     class Particle {
       constructor() {
+        this.reset();
+      }
+      reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.color = `rgba(255, 215, 0, ${Math.random() * 0.4 + 0.1})`;
+        this.size = Math.random() * 2.5 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        // 随机颜色：紫、粉、金、青
+        const colors = [
+          [168, 85, 247],
+          [236, 72, 153],
+          [245, 158, 11],
+          [16, 185, 129]
+        ];
+        const c = colors[Math.floor(Math.random() * colors.length)];
+        this.color = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${Math.random() * 0.3 + 0.1})`;
       }
       update() {
         this.x += this.speedX;
         this.y += this.speedY;
-        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-        // 鼠标交互
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
         if (mouse.x !== null) {
           const dx = this.x - mouse.x;
           const dy = this.y - mouse.y;
@@ -649,8 +894,8 @@
           if (dist < mouse.radius) {
             const angle = Math.atan2(dy, dx);
             const force = (mouse.radius - dist) / mouse.radius;
-            this.x += Math.cos(angle) * force * 2;
-            this.y += Math.sin(angle) * force * 2;
+            this.x += Math.cos(angle) * force * 3;
+            this.y += Math.sin(angle) * force * 3;
           }
         }
       }
@@ -663,7 +908,7 @@
     }
 
     function initParticles() {
-      const count = Math.min(Math.floor((canvas.width * canvas.height) / 8000), 120);
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 7000), 150);
       particles = [];
       for (let i = 0; i < count; i++) particles.push(new Particle());
     }
@@ -674,8 +919,9 @@
           const dx = particles[a].x - particles[b].x;
           const dy = particles[a].y - particles[b].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.strokeStyle = `rgba(255, 215, 0, ${0.08 * (1 - dist / 150)})`;
+          if (dist < 120) {
+            const alpha = 0.06 * (1 - dist / 120);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
@@ -704,11 +950,11 @@
 
     // ===== TYPEWRITER =====
     const phrases = [
-      '行业天花板？不存在的。',
-      '光伏投标，这是我的主场。',
-      '26岁，走过的路比同龄人多一倍。',
-      '不会的东西？学就完了。',
-      '六边形战士，了解一下。',
+      '金融、医疗、房地产——我都做到了<span class="highlight-word">顶尖</span>。',
+      '生物科学、电气工程、互联网——下一个。',
+      '宇宙探索、制造业——<span class="highlight-word">第八个巅峰</span>，已到达。',
+      '八条赛道，八个巅峰。<span class="highlight-word">这就是飞凡。</span>',
+      '不信天赋，只信<span class="highlight-word">方法 × 强度 × 时间</span>。',
     ];
     let phraseIdx = 0;
     let charIdx = 0;
@@ -721,20 +967,20 @@
         typingEl.innerHTML = current.substring(0, charIdx + 1) + '<span class="cursor"></span>';
         charIdx++;
         if (charIdx === current.length) {
-          setTimeout(() => { isDeleting = true; typeEffect(); }, 2000);
+          setTimeout(() => { isDeleting = true; typeEffect(); }, 2500);
           return;
         }
-        setTimeout(typeEffect, 80 + Math.random() * 60);
+        setTimeout(typeEffect, 70 + Math.random() * 50);
       } else {
         typingEl.innerHTML = current.substring(0, charIdx - 1) + '<span class="cursor"></span>';
         charIdx--;
         if (charIdx === 0) {
           isDeleting = false;
           phraseIdx = (phraseIdx + 1) % phrases.length;
-          setTimeout(typeEffect, 500);
+          setTimeout(typeEffect, 400);
           return;
         }
-        setTimeout(typeEffect, 40 + Math.random() * 30);
+        setTimeout(typeEffect, 30 + Math.random() * 20);
       }
     }
     typeEffect();
